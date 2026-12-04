@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 뉴스 클리핑 · 2026-11-27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --bg: #08090a;
+    --surface: #0f1011;
+    --surface-2: #151618;
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.14);
+    --text: #f7f8f8;
+    --text-2: #b4bcd0;
+    --text-3: #8a8f98;
+    --text-4: #62666d;
+    --accent: #5e6ad2;
+    --accent-2: #7c86ff;
+    --green: #4cb782;
+    --yellow: #f2c94c;
+    --orange: #f2994a;
+    --red: #eb5757;
+    --font: "Inter", "Pretendard", -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #000; color: var(--text); font-family: var(--font); -webkit-font-smoothing: antialiased; overflow: hidden; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- stage (1920x1080, scaled to fit) ---------- */
+  .viewport { position: fixed; inset: 0; overflow: hidden; }
+  .stage { width: 1920px; height: 1080px; position: absolute; left: 50%; top: 50%; transform-origin: center center; }
+  .slide {
+    position: absolute; inset: 0; padding: 104px 128px 96px;
+    background: var(--bg); overflow: hidden;
+    display: flex; flex-direction: column;
+    opacity: 0; pointer-events: none; transition: opacity .35s ease;
+  }
+  .slide.active { opacity: 1; pointer-events: auto; }
+  .slide::before { /* top glow */
+    content: ""; position: absolute; left: 50%; top: -420px; width: 1600px; height: 820px; transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(94,106,210,0.22), rgba(94,106,210,0.06) 55%, transparent 75%);
+    pointer-events: none;
+  }
+  .slide::after { /* grid texture */
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 96px 96px; opacity: .25;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 20%, transparent 70%);
+  }
+  .slide > * { position: relative; z-index: 1; }
+
+  /* ---------- chrome ---------- */
+  .topbar { position: absolute; top: 44px; left: 128px; right: 128px; display: flex; justify-content: space-between; align-items: center; font-size: 18px; color: var(--text-3); z-index: 2; }
+  .brand { display: flex; align-items: center; gap: 12px; color: var(--text-2); font-weight: 500; }
+  .logo { width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(135deg, var(--accent-2), var(--accent)); box-shadow: 0 0 0 1px rgba(255,255,255,0.15) inset; }
+  .foot { position: absolute; bottom: 40px; left: 128px; right: 128px; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 16px; color: var(--text-4); z-index: 2; }
+
+  /* ---------- type ---------- */
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 500; color: var(--text-3); letter-spacing: .02em; margin-bottom: 28px; }
+  .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 12px var(--accent-2); }
+  h1 { font-size: 112px; line-height: 1.02; font-weight: 600; letter-spacing: -0.035em;
+       background: linear-gradient(180deg, #fff 30%, rgba(255,255,255,0.55)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h2 { font-size: 60px; line-height: 1.15; font-weight: 600; letter-spacing: -0.03em;
+       background: linear-gradient(180deg, #fff 40%, rgba(255,255,255,0.65)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 30px; line-height: 1.6; color: var(--text-2); letter-spacing: -0.01em; }
+  .muted { color: var(--text-3); }
+  .mono { font-family: var(--mono); }
+
+  /* ---------- components ---------- */
+  .pill { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: 999px;
+          border: 1px solid var(--border-strong); background: rgba(255,255,255,0.03); font-size: 18px; color: var(--text-2); white-space: nowrap; }
+  .pill .sw { width: 9px; height: 9px; border-radius: 3px; }
+  .card { background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01)); border: 1px solid var(--border); border-radius: 20px;
+          box-shadow: 0 1px 0 rgba(255,255,255,0.05) inset, 0 24px 48px -24px rgba(0,0,0,0.6); }
+  .kbd { font-family: var(--mono); font-size: 14px; padding: 2px 8px; border: 1px solid var(--border-strong); border-radius: 6px; color: var(--text-3); }
+
+  .score { display: inline-flex; align-items: baseline; gap: 6px; font-family: var(--mono); }
+  .score b { font-size: 26px; color: var(--text); font-weight: 500; }
+  .score span { font-size: 18px; color: var(--text-4); }
+
+  /* cover */
+  .cover { justify-content: center; }
+  .cover .meta { display: flex; gap: 14px; margin-top: 56px; flex-wrap: wrap; }
+  .cover .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 88px; border-top: 1px solid var(--border); }
+  .cover .stat { padding: 32px 32px 0 0; }
+  .cover .stat + .stat { padding-left: 32px; border-left: 1px solid var(--border); }
+  .stat .n { font-family: var(--mono); font-size: 56px; font-weight: 500; letter-spacing: -0.02em; }
+  .stat .l { font-size: 20px; color: var(--text-3); margin-top: 6px; }
+
+  /* flow */
+  .flow-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 64px; margin-top: 56px; flex: 1; }
+  .flow-points { display: flex; flex-direction: column; gap: 20px; }
+  .flow-point { padding: 30px 34px; display: grid; grid-template-columns: 56px 1fr; gap: 20px; align-items: start; }
+  .flow-point .ix { font-family: var(--mono); font-size: 20px; color: var(--accent-2); padding-top: 6px; }
+  .flow-point h3 { font-size: 30px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .flow-point p { font-size: 22px; line-height: 1.55; color: var(--text-3); }
+
+  /* headline */
+  .hl-head { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+  .hl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 52px; }
+  .hl-cell { padding: 34px 34px 36px; }
+  .hl-cell .k { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 500; color: var(--text-3); margin-bottom: 18px; text-transform: none; }
+  .hl-cell .k i { width: 6px; height: 22px; border-radius: 3px; background: var(--accent); display: inline-block; }
+  .hl-cell p { font-size: 23px; line-height: 1.62; color: var(--text-2); }
+  .hl-cell.em { border-color: rgba(124,134,255,0.35); background: linear-gradient(180deg, rgba(94,106,210,0.12), rgba(94,106,210,0.02)); }
+  .hl-cell.em .k { color: var(--accent-2); }
+  .hl-cell.em .k i { background: var(--accent-2); box-shadow: 0 0 10px var(--accent-2); }
+  .sources { display: flex; gap: 12px; margin-top: auto; padding-top: 32px; align-items: center; flex-wrap: wrap; }
+  .sources .lbl { font-size: 18px; color: var(--text-4); margin-right: 6px; }
+  .sources a.pill:hover { border-color: var(--accent-2); color: var(--text); }
+  .note { font-size: 18px; color: var(--text-4); margin-left: auto; }
+
+  /* briefs (issue list) */
+  .list { margin-top: 48px; border: 1px solid var(--border); border-radius: 20px; overflow: hidden; background: rgba(255,255,255,0.015); }
+  .row { display: grid; grid-template-columns: 92px 200px 1fr 170px 92px; align-items: center; gap: 24px; padding: 26px 32px; border-top: 1px solid var(--border); }
+  .row:first-child { border-top: 0; }
+  .row.head { padding: 16px 32px; font-size: 16px; color: var(--text-4); font-family: var(--mono); letter-spacing: .04em; background: rgba(255,255,255,0.02); }
+  .row .id { font-family: var(--mono); font-size: 18px; color: var(--text-4); }
+  .row .t { font-size: 23px; line-height: 1.5; color: var(--text-2); }
+  .row .t b { color: var(--text); font-weight: 600; }
+  .row .src { font-size: 18px; color: var(--text-3); }
+  .row .src:hover { color: var(--text); }
+  .row .sc { font-family: var(--mono); font-size: 20px; color: var(--text-2); text-align: right; }
+  .tag { display: inline-flex; align-items: center; gap: 8px; font-size: 17px; color: var(--text-2); }
+  .tag i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .flag { display: inline-block; font-size: 14px; font-family: var(--mono); padding: 2px 8px; margin-left: 10px; border-radius: 6px; color: var(--yellow); border: 1px solid rgba(242,201,76,0.35); vertical-align: 3px; }
+
+  /* watch + score */
+  .two { display: grid; grid-template-columns: 1fr 1.15fr; gap: 32px; margin-top: 52px; flex: 1; }
+  .panel { padding: 40px 44px; display: flex; flex-direction: column; }
+  .panel h3 { font-size: 22px; font-weight: 500; color: var(--text-3); margin-bottom: 28px; display: flex; justify-content: space-between; align-items: center; }
+  .tl { display: flex; flex-direction: column; gap: 0; }
+  .tl-item { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 22px 0; border-top: 1px solid var(--border); }
+  .tl-item:first-child { border-top: 0; padding-top: 0; }
+  .tl-item .d { font-family: var(--mono); font-size: 20px; color: var(--accent-2); }
+  .tl-item .x { font-size: 23px; line-height: 1.55; color: var(--text-2); }
+  .tl-item .x small { display: block; font-size: 18px; color: var(--text-4); margin-top: 6px; }
+  .bars { display: flex; flex-direction: column; gap: 22px; }
+  .bar { display: grid; grid-template-columns: 170px 1fr 92px; gap: 20px; align-items: center; }
+  .bar .nm { font-size: 21px; color: var(--text-2); }
+  .bar .tr { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden; }
+  .bar .fl { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+  .bar .fl.warn { background: linear-gradient(90deg, #b98a2a, var(--yellow)); }
+  .bar .v { font-family: var(--mono); font-size: 20px; text-align: right; color: var(--text); }
+  .total { display: flex; align-items: baseline; gap: 16px; margin-top: auto; padding-top: 32px; border-top: 1px solid var(--border); }
+  .total .big { font-family: var(--mono); font-size: 72px; font-weight: 500; letter-spacing: -0.03em; }
+  .total .of { font-family: var(--mono); font-size: 28px; color: var(--text-4); }
+  .badge { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border-radius: 999px; font-size: 19px; color: var(--yellow); border: 1px solid rgba(242,201,76,0.35); background: rgba(242,201,76,0.06); }
+
+  /* drop list */
+  .drops { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 52px; flex: 1; }
+  .drops .panel ul { list-style: none; display: flex; flex-direction: column; gap: 0; }
+  .drops li { display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; border-top: 1px solid var(--border); font-size: 22px; color: var(--text-2); line-height: 1.45; }
+  .drops li:first-child { border-top: 0; padding-top: 0; }
+  .drops li span { font-family: var(--mono); font-size: 17px; color: var(--text-4); white-space: nowrap; padding-top: 4px; }
+  .fail { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; align-items: center; }
+  .fail .lbl { font-size: 19px; color: var(--text-4); margin-right: 4px; }
+
+  /* nav ui */
+  .nav { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; z-index: 10;
+         background: rgba(20,21,23,0.85); border: 1px solid var(--border-strong); border-radius: 999px; padding: 6px; backdrop-filter: blur(12px); opacity: 0; transition: opacity .2s; }
+  body:hover .nav { opacity: 1; }
+  .nav button { all: unset; cursor: pointer; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; color: var(--text-2); font-size: 16px; }
+  .nav button:hover { background: rgba(255,255,255,0.08); color: #fff; }
+  .nav .count { font-family: var(--mono); font-size: 13px; color: var(--text-3); padding: 0 8px; min-width: 56px; text-align: center; }
+  .progress { position: fixed; top: 0; left: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); z-index: 10; transition: width .35s ease; }
+
+  /* print: one slide per 16:9 page */
+  @media print {
+    @page { size: 1920px 1080px; margin: 0; }
+    html, body { overflow: visible; height: auto; background: var(--bg); }
+    .viewport { position: static; display: block; }
+    .stage { transform: none !important; position: static; width: 1920px; height: auto; }
+    .slide { position: relative; opacity: 1; height: 1080px; page-break-after: always; break-after: page; }
+    .nav, .progress { display: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="viewport">
+<div class="stage" id="stage">
+
+  <!-- 1. COVER -->
+  <section class="slide cover active">
+    <div class="topbar"><div class="brand"><span class="logo"></span>AI News Clipping</div><div class="mono">ISSUE 2026-11-27</div></div>
+    <div class="eyebrow"><span class="dot"></span>아침판 · 2026년 11월 27일 금요일</div>
+    <h1>AI 뉴스 클리핑</h1>
+    <p class="lead" style="margin-top:32px; max-width:1300px;">AI 반도체를 둘러싼 <span style="color:var(--text)">공급망 재편</span>이 하루를 이끌었습니다.</p>
+    <div class="meta">
+      <span class="pill"><span class="sw" style="background:var(--accent-2)"></span>수집 기간 11/26 09:00 – 11/27 09:00 KST</span>
+      <span class="pill">독자 · AI 도입 검토 기획 실무자</span>
+      <span class="pill"><span class="sw" style="background:var(--yellow)"></span>美 추수감사절 · 뉴스 적음</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">31</div><div class="l">수집 후보</div></div>
+      <div class="stat"><div class="n">2</div><div class="l">헤드라인</div></div>
+      <div class="stat"><div class="n">4</div><div class="l">단신</div></div>
+      <div class="stat"><div class="n" style="color:var(--yellow)">9.4</div><div class="l">자체 평가 / 10</div></div>
+    </div>
+    <div class="foot"><span>수집가 → 선별가 → 편집자</span><span>01 / 07</span></div>
+  </section>
+
+  <!-- 2. FLOW -->
+  <section class="slide">
+    <div class="topbar"><div class="brand"><span class="logo"></span>AI News Clipping</div><div class="mono">ISSUE 2026-11-27</div></div>
+    <div class="eyebrow"><span class="dot"></span>오늘의 흐름</div>
+    <h2>AI 반도체 공급망 재편이<br>하루를 이끌었습니다</h2>
+    <div class="flow-grid">
+      <div class="flow-points">
+        <div class="card flow-point"><div class="ix">01</div><div><h3>수출 규칙이 실제 출하를 멈췄다</h3><p>엔비디아가 동남아 4개국으로 가는 AI 서버 출하를 중단했습니다(FT 보도).</p></div></div>
+        <div class="card flow-point"><div class="ix">02</div><div><h3>메모리는 추격과 가격 하락이 겹쳤다</h3><p>중국 화웨이·CXMT가 첨단 메모리 공개를 예고했고, 낸드 가격 하락 전망이 나왔습니다.</p></div></div>
+        <div class="card flow-point"><div class="ix">03</div><div><h3>국내는 '모두의 AI' 출시 준비</h3><p>12/15 정식 출시를 앞두고 SK텔레콤·KT·카카오가 경쟁에 나섰습니다.</p></div></div>
+      </div>
+      <div class="card panel" style="justify-content:space-between;">
+        <h3>오늘 챙겨볼 것 <span class="kbd">ACTION</span></h3>
+        <p class="lead" style="font-size:32px; color:var(--text);">동남아 <span style="color:var(--accent-2)">GPU 클라우드</span>를 쓰거나 내년 서버·스토리지 구매를 계획 중이라면 공급사에 일정을 확인해 보세요.</p>
+        <p class="muted" style="font-size:20px; line-height:1.6;">미국 규칙의 기존 데이터센터 허가 유예는 2027년 2월 17일에 끝납니다.</p>
+      </div>
+    </div>
+    <div class="foot"><span>Top-line</span><span>02 / 07</span></div>
+  </section>
+
+  <!-- 3. HEADLINE 1 -->
+  <section class="slide">
+    <div class="topbar"><div class="brand"><span class="logo"></span>AI News Clipping</div><div class="mono">HEADLINE 01</div></div>
+    <div class="hl-head">
+      <span class="pill"><span class="sw" style="background:var(--orange)"></span>인프라·반도체</span>
+      <span class="pill"><span class="score"><b>9.0</b><span>/ 10</span></span></span>
+    </div>
+    <h2>엔비디아, 동남아 4개국 AI 서버 출하 중단<br><span style="font-weight:500">美 새 수출 규칙 여파</span></h2>
+    <div class="hl-grid">
+      <div class="card hl-cell"><div class="k"><i></i>무슨 일인가</div>
+        <p>FT 보도에 따르면 엔비디아가 델·슈퍼마이크로 등에 <b style="color:var(--text)">말레이시아·싱가포르·태국·인도네시아</b>행 AI 서버 출하를 멈추라고 지시했습니다. 일시 중단인지는 아직 불분명합니다.</p></div>
+      <div class="card hl-cell"><div class="k"><i></i>왜 중요한가</div>
+        <p>11/19 시행된 미국 규칙으로 이 국가들에 첨단 칩을 보내려면 허가가 필요해졌고, 중국 관련 고객을 둔 데이터센터는 <b style="color:var(--text)">90일</b> 안에 허가를 받아야 합니다. 중국 AI 기업의 동남아 클라우드 우회로를 막는 조치입니다.</p></div>
+      <div class="card hl-cell em"><div class="k"><i></i>우리에게 의미</div>
+        <p>동남아 리전의 GPU 클라우드를 쓰거나 계약을 검토 중이라면 공급사에 납기와 허가 진행 상황을 바로 확인하세요.</p></div>
+    </div>
+    <div class="sources"><span class="lbl">출처</span>
+      <a class="pill" href="https://www.engadget.com/2329200/nvidia-reportedly-halts-chip-shipments-to-southeast-asia/" target="_blank">Engadget ↗</a>
+      <a class="pill" href="https://itdaily.com/news/business/nvidia-halts-ai-server-deliveries-southeast-asia" target="_blank">ITdaily ↗</a>
+      <span class="note">둘 다 FT 보도 인용</span>
+    </div>
+    <div class="foot"><span>영향 3 · 신뢰 1.5 · 신규 2 · 관련 1.5 · 시의 1</span><span>03 / 07</span></div>
+  </section>
+
+  <!-- 4. HEADLINE 2 -->
+  <section class="slide">
+    <div class="topbar"><div class="brand"><span class="logo"></span>AI News Clipping</div><div class="mono">HEADLINE 02</div></div>
+    <div class="hl-head">
+      <span class="pill"><span class="sw" style="background:var(--orange)"></span>인프라·반도체</span>
+      <span class="pill"><span class="score"><b>8.5</b><span>/ 10</span></span></span>
+    </div>
+    <h2>中 화웨이·창신, 첨단 메모리 공개 예고<br><span style="font-weight:500">국내는 '피크아웃' 우려 속 고적층으로 대응</span></h2>
+    <div class="hl-grid">
+      <div class="card hl-cell"><div class="k"><i></i>무슨 일인가</div>
+        <p>화웨이는 자체 HBM을, CXMT는 32Gb DDR5를 내년 2월 ISSCC에서 발표합니다. 트렌드포스는 내년 1분기 낸드 계약가가 <b style="color:var(--text)">최대 5%</b> 내릴 것으로 봤습니다.</p></div>
+      <div class="card hl-cell"><div class="k"><i></i>왜 중요한가</div>
+        <p>2분기 HBM 점유율은 SK하이닉스 50%·삼성 33%로 한국이 앞서지만, CXMT의 D램 점유율은 1년 새 <b style="color:var(--text)">4%→10%</b>로 올랐습니다. 삼성은 500단+ 낸드, SK하이닉스는 HBF로 대응 중입니다.</p></div>
+      <div class="card hl-cell em"><div class="k"><i></i>우리에게 의미</div>
+        <p>내년 상반기 서버·스토리지 구매 계획이 있다면 낸드 가격 하락 전망을 납품가 협상 근거로 챙겨두세요.</p></div>
+    </div>
+    <div class="sources"><span class="lbl">출처</span>
+      <a class="pill" href="https://www.newspim.com/news/view/20261126001054" target="_blank">뉴스핌 ↗</a>
+      <a class="pill" href="https://www.sentv.co.kr/article/view/sentv202611260150" target="_blank">서울경제TV ↗</a>
+      <span class="note">투자 판단 자료가 아닙니다</span>
+    </div>
+    <div class="foot"><span>영향 2 · 신뢰 2 · 신규 1.5 · 관련 2 · 시의 1</span><span>04 / 07</span></div>
+  </section>
+
+  <!-- 5. BRIEFS -->
+  <section class="slide">
+    <div class="topbar"><div class="brand"><span class="logo"></span>AI News Clipping</div><div class="mono">BRIEFS</div></div>
+    <div class="eyebrow"><span class="dot"></span>단신 4건</div>
+    <h2>짧게 보는 오늘의 소식</h2>
+    <div class="list">
+      <div class="row head"><span>ID</span><span>CATEGORY</span><span>SUMMARY</span><span>SOURCE</span><span style="text-align:right">SCORE</span></div>
+      <div class="row">
+        <span class="id">C-06</span><span class="tag"><i style="background:var(--accent-2)"></i>모델·제품</span>
+        <span class="t"><b>SemiAnalysis GDPx 평가 공개.</b> GPT-6.2 Astra 19.3%, Claude Fable 5.2 16.4%, Gemini 4 Neon 10.1% 순입니다.</span>
+        <a class="src" href="https://newsletter.semianalysis.com/p/evaluating-recent-model-releases" target="_blank">SemiAnalysis ↗</a><span class="sc">7.5</span>
+      </div>
+      <div class="row">
+        <span class="id">C-07</span><span class="tag"><i style="background:#9b8afb"></i>연구</span>
+        <span class="t"><b>Together AI, 260달러로 새 언어 학습.</b> Kimi를 교사로 Qwen 27B에 라오어 번역을 가르쳐 교사의 93% 성능에 도달했습니다.</span>
+        <a class="src" href="https://www.together.ai/blog/distilling-kimi-into-qwen" target="_blank">Together AI ↗</a><span class="sc">7.5</span>
+      </div>
+      <div class="row">
+        <span class="id">C-08</span><span class="tag"><i style="background:var(--accent-2)"></i>모델·제품</span>
+        <span class="t"><b>엔비디아, 문서 파싱 학습 데이터 공개.</b> Nemotron 3.5 Parse용 차트·표·다국어 OCR 데이터 약 1,900만 건입니다.</span>
+        <a class="src" href="https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin" target="_blank">Hugging Face ↗</a><span class="sc">7.0</span>
+      </div>
+      <div class="row">
+        <span class="id">C-04</span><span class="tag"><i style="background:var(--green)"></i>국내</span>
+        <span class="t"><b>'모두의 AI' 12/15 출시, 3사 경쟁.</b> SK텔레콤·KT·카카오가 나섰고, SKT는 정부24와 연계해 83종 증명서 발급을 지원합니다.</span>
+        <a class="src" href="https://www.fnnews.com/news/202611261810202484" target="_blank">파이낸셜뉴스 ↗</a><span class="sc">7.0</span>
+      </div>
+    </div>
+    <div class="foot"><span>6.0 – 7.5점 · 단신</span><span>05 / 07</span></div>
+  </section>
+
+  <!-- 6. WATCH + SCORE -->
+  <section class="slide">
+    <div class="topbar"><div class="brand"><span class="logo"></span>AI News Clipping</div><div class="mono">REVIEW</div></div>
+    <div class="eyebrow"><span class="dot"></span>지켜볼 일정 · 자체 평가</div>
+    <h2>다음에 볼 것과 오늘의 품질</h2>
+    <div class="two">
+      <div class="card panel">
+        <h3>지켜볼 일정 <span class="kbd">WATCH</span></h3>
+        <div class="tl">
+          <div class="tl-item"><div class="d">12 / 15</div><div class="x">국민 AI 서비스 '모두의 AI' 정식 출시<small>SK텔레콤 · KT · 카카오</small></div></div>
+          <div class="tl-item"><div class="d">2027 / 02</div><div class="x">ISSCC 메모리 발표<small>화웨이 · CXMT · 삼성전자 · SK하이닉스</small></div></div>
+          <div class="tl-item"><div class="d">2027 / 02 / 17</div><div class="x">美 규칙의 기존 데이터센터 허가 유예 종료<small>11/19부터 90일</small></div></div>
+        </div>
+      </div>
+      <div class="card panel">
+        <h3>결과물 루브릭 <span class="kbd">PASS ≥ 9.5</span></h3>
+        <div class="bars">
+          <div class="bar"><span class="nm">정확성</span><div class="tr"><div class="fl" style="width:100%"></div></div><span class="v">3.0/3</span></div>
+          <div class="bar"><span class="nm">출처 투명성</span><div class="tr"><div class="fl" style="width:100%"></div></div><span class="v">2.0/2</span></div>
+          <div class="bar"><span class="nm">선별의 질</span><div class="tr"><div class="fl warn" style="width:75%"></div></div><span class="v">1.5/2</span></div>
+          <div class="bar"><span class="nm">인사이트</span><div class="tr"><div class="fl" style="width:93%"></div></div><span class="v">1.4/1.5</span></div>
+          <div class="bar"><span class="nm">가독성</span><div class="tr"><div class="fl" style="width:100%"></div></div><span class="v">1.5/1.5</span></div>
+        </div>
+        <div class="total"><span class="big">9.4</span><span class="of">/ 10</span><span class="badge">● 통과선 미달 · 사유 공개</span></div>
+      </div>
+    </div>
+    <div class="foot"><span>선별의 질 −0.5 · 헤드라인 2건 모두 반도체, 단신 4건</span><span>06 / 07</span></div>
+  </section>
+
+  <!-- 7. EDITOR NOTES -->
+  <section class="slide">
+    <div class="topbar"><div class="brand"><span class="logo"></span>AI News Clipping</div><div class="mono">EDITOR NOTES</div></div>
+    <div class="eyebrow"><span class="dot"></span>편집 노트</div>
+    <h2>가드레일로 걸러낸 후보</h2>
+    <div class="drops">
+      <div class="card panel">
+        <h3>기간 밖 <span class="kbd">OUT OF WINDOW</span></h3>
+        <ul>
+          <li>오픈AI, ChatGPT 사용량 한도 통합<span>11/25 PST</span></li>
+          <li>아모데이 CEO, '통제권 이양' 비판 반박<span>11/25 PST</span></li>
+          <li>앤트로픽, API를 Rust로 전환<span>11/25</span></li>
+          <li>앤트 그룹 Ling-3.2-air 공개<span>11/25</span></li>
+          <li>뉴스핌 美 수출 규칙 분석<span>11/27 11:17</span></li>
+        </ul>
+      </div>
+      <div class="card panel">
+        <h3>출처 미확인 · 기타 <span class="kbd">CHECK</span></h3>
+        <ul>
+          <li>Character.AI 대화 매각 반대<span>원문 접속 실패</span></li>
+          <li>과기정통부 AI 사회정책포럼<span>원문 글자 깨짐</span></li>
+          <li>키오시아 SSD GPU 메모리 확장<span>T3 단독</span></li>
+          <li>뉴욕주 AI 장난감 금지<span>11/26 기보도</span></li>
+          <li>[어제 보완] FCC 스페이스X 위성 승인<span>오늘 확인</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fail"><span class="lbl">접속 실패</span>
+      <span class="pill">apnews.com</span><span class="pill">theverge.com</span>
+    </div>
+    <div class="foot"><span>어제 보완 · FCC 승인은 <a href="https://gizmodo.com/feds-approve-spacexs-ai-data-center-satellites-all-1-million-of-them-2000845526" target="_blank" style="color:var(--text-3)">Gizmodo ↗</a>(11/25 3:17pm ET)로 확인</span><span>07 / 07</span></div>
+  </section>
+
+</div>
+</div>
+
+<div class="nav">
+  <button id="prev" aria-label="이전">←</button>
+  <span class="count" id="count">1 / 7</span>
+  <button id="next" aria-label="다음">→</button>
+  <button id="fs" aria-label="전체 화면">⤢</button>
+</div>
+
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var count = document.getElementById('count');
+  var progress = document.getElementById('progress');
+  var i = 0;
+
+  function fit() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+  }
+  function go(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (el, k) { el.classList.toggle('active', k === i); });
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    progress.style.width = ((i + 1) / slides.length * 100) + '%';
+    try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+  }
+  window.addEventListener('resize', fit);
+  document.addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].indexOf(e.key) > -1) { e.preventDefault(); go(i + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].indexOf(e.key) > -1) { e.preventDefault(); go(i - 1); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(slides.length - 1);
+    else if (e.key === 'f') toggleFs();
+  });
+  document.getElementById('prev').onclick = function () { go(i - 1); };
+  document.getElementById('next').onclick = function () { go(i + 1); };
+  function toggleFs() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+    else document.exitFullscreen && document.exitFullscreen();
+  }
+  document.getElementById('fs').onclick = toggleFs;
+  stage.addEventListener('click', function (e) {
+    if (e.target.closest('a')) return;
+    var r = stage.getBoundingClientRect();
+    (e.clientX - r.left) > r.width / 3 ? go(i + 1) : go(i - 1);
+  });
+
+  var start = parseInt((location.hash || '').slice(1), 10);
+  fit(); go(isNaN(start) ? 0 : start - 1);
+})();
+</script>
+</body>
+</html>
